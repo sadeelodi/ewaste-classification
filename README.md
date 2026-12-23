@@ -22,3 +22,21 @@ flowchart LR
   Pi --> API --> MySQL
   API --> Dashboard
 ```
+
+## Run the data pipeline
+
+Use a recent Python interpreter with a virtual environment. From the repository root on macOS or Linux, run
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m src.data.download
+python -m src.data.split
+python -m src.data.augment
+python -m pytest -q
+```
+
+The downloader caches the archive locally. The split command audits the photos and updates the counts in DATASET.md, the split manifest and a local audit report. Check the terminal for excluded files. The preview command pairs training photos with random crops, rotations, flips, brightness changes and warm or cool channel shifts in `data/preview/`. This approximates color casts. It does not simulate calibrated light sources.
+
+The public subset has too few independent keyboard groups for the planned grouped cross-validation. Collect more devices before benchmarking. Model results and lighting curves are pending.
