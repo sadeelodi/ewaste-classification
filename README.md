@@ -25,7 +25,7 @@ flowchart LR
 
 ## Run the data pipeline
 
-Use a recent Python interpreter with a virtual environment. From the repository root on macOS or Linux, run
+Use a recent Python interpreter with a virtual environment and curl. From the repository root on macOS or Linux, run
 
 ```bash
 python3 -m venv .venv

@@ -1,7 +1,7 @@
 """Import single-object frames from a pinned Mendeley archive."""
 from hashlib import sha256
 from pathlib import Path
-from urllib.request import urlopen
+from subprocess import CalledProcessError, check_output
 from zipfile import ZipFile
 
 URL = ("https://data.mendeley.com/datasets/77383kmdnw/1/files/"
@@ -35,8 +35,10 @@ def main():
     path = Path("data/source.zip")
     path.parent.mkdir(exist_ok=True)
     if not path.exists():
-        with urlopen(URL, timeout=90) as response:
-            data = response.read()
+        try:
+            data = check_output(["curl", "-fsSL", "--retry", "2", "--max-time", "180", URL])
+        except (OSError, CalledProcessError):
+            raise SystemExit("Download failed. See DATASET.md for manual download.") from None
         if sha256(data).hexdigest() != DIGEST:
             raise SystemExit("Unexpected download. See DATASET.md for manual download.")
         path.write_bytes(data)
